@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch Console</title>
+<link rel="stylesheet" href="/static/console.css">
+</head>
+<body>
+<main>
+  <header class="row spread">
+    <h1>Switch Console</h1>
+    <a href="/docs" class="link">API docs</a>
+  </header>
+
+  <section aria-labelledby="sign-in-title" id="sign-in" hidden>
+    <h2 id="sign-in-title">Sign in</h2>
+    <form id="sign-in-form" class="row flush" data-testid="sign-in-form">
+      <label>Operator key <input name="key" type="password" data-testid="operator-key" autocomplete="off" required></label>
+      <button class="primary" type="submit" data-testid="sign-in">Sign in</button>
+    </form>
+    <p class="result error" data-testid="sign-in-error" aria-live="polite"></p>
+  </section>
+
+  <div id="console" hidden>
+  <section aria-labelledby="send-title">
+    <h2 id="send-title">Send transaction</h2>
+    <form id="txn-form" class="grid">
+      <label>Type
+        <select name="type" data-testid="type"><option>purchase</option><option>refund</option></select>
+      </label>
+      <label>PAN <input name="pan" data-testid="pan" value="4111111111111111" inputmode="numeric" required></label>
+      <label>Expiry (YYMM) <input name="expiry" data-testid="expiry" value="2812" required></label>
+      <label>Amount (minor units) <input name="amount" data-testid="amount" type="number" value="10000" min="1" required></label>
+      <label>Terminal ID <input name="terminal_id" data-testid="terminal-id" value="TERM0001" required></label>
+      <label>STAN <input name="stan" data-testid="stan" required></label>
+    </form>
+    <div class="row">
+      <button class="primary" type="submit" form="txn-form" data-testid="send">Send</button>
+      <span class="result" data-testid="result" aria-live="polite"></span>
+    </div>
+    <p class="hint">Amounts ending in 05, 51, 61 or 91 are declined with that code. Set a host down or to timeout to see failover.</p>
+  </section>
+
+  <section aria-labelledby="hosts-title">
+    <h2 id="hosts-title">Hosts</h2>
+    <div class="hosts" id="hosts"></div>
+  </section>
+
+  <section aria-labelledby="txn-title">
+    <div class="row spread toolbar">
+      <h2 id="txn-title" class="flush">Transactions</h2>
+      <div class="row flush">
+        <button type="button" data-testid="retry-reversals" id="retry">Retry reversals</button>
+        <button type="button" data-testid="close-batch" id="close-batch">Close batch</button>
+      </div>
+    </div>
+    <p class="result" data-testid="batch-result" aria-live="polite"></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Time</th><th>Type</th><th>Card</th><th class="num">Amount</th><th>RRN</th><th>Host</th>
+          <th>Code</th><th>Status</th><th></th></tr></thead>
+        <tbody id="txns" data-testid="transactions"></tbody>
+      </table>
+    </div>
+    <div class="row" id="older-row" hidden>
+      <button type="button" data-testid="show-older" id="older">Show older</button>
+    </div>
+  </section>
+  </div>
+</main>
+<script src="/static/console.js"></script>
+</body>
+</html>
